@@ -85,37 +85,3 @@ export function atmReducer(state: AtmState, action: AtmAction): AtmState {
       return state;
   }
 }
-
-const suggestions = [
-  (name: string, total: string) =>
-    `${name}, invest that ${total} in something unforgettable. Or at least something with fries.`,
-  (_name: string, total: string) =>
-    `${total} could become a responsible emergency fund. It could also become a very good dinner.`,
-  (name: string, total: string) =>
-    `Treat yourself, ${name}, with ${total}. Your future self has already stopped checking the bank app.`,
-  (_name: string, total: string) =>
-    `Buy something you absolutely don't need for ${total}. You've earned this questionable plot twist.`,
-  (_name: string, total: string) =>
-    `Put ${total} toward your dreams. A really excellent coffee machine also counts as a dream.`,
-  (name: string, total: string) =>
-    `Congratulations, ${name}: you've converted ${total} into happiness (probably).`,
-  (_name: string, total: string) =>
-    `Make a memory with ${total}. Receipts fade; the story about the tiny horse will not.`,
-  (name: string, total: string) =>
-    `Your wallet says “save it,” ${name}. Your heart says “snack run.” Split the difference with ${total}.`,
-];
-
-export function generateSpendingMessage(
-  name: string,
-  amount: number,
-  currency: Currency,
-  previousMessage?: string,
-  random: () => number = Math.random,
-): string {
-  const total = formatCurrency(amount, currency);
-  const options = suggestions
-    .map((suggestion) => suggestion(name, total))
-    .filter((message) => message !== previousMessage);
-  const index = Math.min(Math.floor(random() * options.length), options.length - 1);
-  return options[index] ?? suggestions[0](name, total);
-}

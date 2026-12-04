@@ -2,11 +2,11 @@ import { describe, expect, it } from 'vitest';
 import {
   atmReducer,
   formatCurrency,
-  generateSpendingMessage,
   initialAtmState,
   isValidName,
   isValidWithdrawal,
 } from './atm';
+import { generateSpendingMessage, spendingMessageTiers } from './spendingMessages';
 
 describe('name validation', () => {
   it('accepts names with surrounding spaces and international letters', () => {
@@ -41,13 +41,60 @@ describe('currency formatting and spending messages', () => {
     expect(formatCurrency(24, 'USD')).toBe('$24');
   });
 
-  it('includes the withdrawal context and avoids an immediate repeat', () => {
-    const first = generateSpendingMessage('Sam', 40, 'USD', undefined, () => 0);
-    const next = generateSpendingMessage('Sam', 40, 'USD', first, () => 0);
+  it('avoids recently used templates even when the name, amount, or currency changes', () => {
+    const first = generateSpendingMessage('Sam', 40, 'USD', [], () => 0);
+    const second = generateSpendingMessage('Sam', 50, 'EUR', [first.id], () => 0);
+    const next = generateSpendingMessage('Zoë', 60, 'USD', [first.id, second.id], () => 0);
 
-    expect(first).toContain('$40');
-    expect(first).toContain('Sam');
-    expect(next).not.toBe(first);
+    expect(next.text).toContain('$60');
+    expect(next.text).toContain('Zoë');
+    expect([first.id, second.id]).not.toContain(next.id);
+  });
+
+  it.each([
+    [1, 'small-treats'],
+    [10, 'small-treats'],
+    [11, 'dinner-plans'],
+    [100, 'dinner-plans'],
+    [101, 'shopping-spree'],
+    [1000, 'shopping-spree'],
+    [1001, 'luxury-mode'],
+    [10000, 'luxury-mode'],
+    [10001, 'island-dreams'],
+    [50000, 'island-dreams'],
+  ])('selects the appropriate category for an amount of %i', (amount, category) => {
+    const message = generateSpendingMessage('Sam', amount, 'EUR');
+    expect(message.id).toMatch(new RegExp(`^${category}:`));
+  });
+
+  it('renders at least 100 distinct personalized messages without leftover placeholders', () => {
+    const rendered = spendingMessageTiers.flatMap((tier, tierIndex) => {
+      const amount = tierIndex === 0 ? 1 : spendingMessageTiers[tierIndex - 1].maxAmount + 1;
+      return tier.templates.map((_, index) => {
+        const message = generateSpendingMessage(
+          'Sam',
+          amount,
+          'EUR',
+          [],
+          () => (index + 0.5) / tier.templates.length,
+        );
+        expect(message.text).toContain('Sam');
+        expect(message.text).toContain(formatCurrency(amount, 'EUR'));
+        expect(message.text).not.toMatch(/\{name\}|\{total\}/);
+        return message.text;
+      });
+    });
+    expect(new Set(rendered).size).toBeGreaterThanOrEqual(100);
+  });
+
+  it('recycles the least recently shown template if the whole category has been seen', () => {
+    const ids = spendingMessageTiers[0].templates.map((_, index) => `small-treats:${index}`);
+    const history = [...ids.slice(4), ...ids.slice(0, 4)];
+    expect(generateSpendingMessage('Sam', 5, 'USD', history).id).toBe(history[0]);
+  });
+
+  it.each([0, -1, 1.5, Infinity, NaN])('rejects invalid advice amounts (%s)', (amount) => {
+    expect(() => generateSpendingMessage('Sam', amount, 'EUR')).toThrow(RangeError);
   });
 });
 
