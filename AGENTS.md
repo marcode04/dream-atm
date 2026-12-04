@@ -21,6 +21,7 @@
 - Add focused tests for new transaction logic and user-visible behavior.
 - Run `npm test`, `npm run lint`, and `npm run build` before considering a change complete.
 - Fix newly introduced TypeScript, lint, test, or build failures.
+- Keep all platform-specific optional dependencies in `package-lock.json`; CI runs on Linux even when development happens on macOS. If regenerating the lockfile, use a clean directory without `node_modules` so npm does not omit other platforms.
 
 ## Deployment
 
