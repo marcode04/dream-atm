@@ -6,8 +6,6 @@ import {
   initialAtmState,
   isValidName,
   isValidWithdrawal,
-  MAX_WITHDRAWAL,
-  MIN_WITHDRAWAL,
   normalizeName,
   type Currency,
 } from './lib/atm';
@@ -150,7 +148,7 @@ function App() {
     event.preventDefault();
     const amount = Number(amountInput);
     if (!isValidWithdrawal(amount)) {
-      setError(`Choose an amount from ${MIN_WITHDRAWAL} to ${MAX_WITHDRAWAL}, with up to 2 decimals.`);
+      setError('Enter a positive whole number.');
       return;
     }
     setError('');
@@ -281,18 +279,17 @@ function App() {
                       </div>
                       <form onSubmit={handleWithdrawal} noValidate>
                         <div className="amount-label">
-                          <label htmlFor="withdrawal-amount">WITHDRAWAL AMOUNT</label>
-                          <span>LIMIT: {formatCurrency(MAX_WITHDRAWAL, currencyInput)}</span>
+                          <label htmlFor="withdrawal-amount">CUSTOM WITHDRAWAL AMOUNT</label>
+                          <span>NO UPPER LIMIT</span>
                         </div>
                         <div className="amount-input-wrap">
                           <span>{currencyInput === 'EUR' ? '€' : '$'}</span>
                           <input
                             id="withdrawal-amount"
                             type="number"
-                            inputMode="decimal"
-                            min={MIN_WITHDRAWAL}
-                            max={MAX_WITHDRAWAL}
-                            step="0.01"
+                            inputMode="numeric"
+                            step="1"
+                            placeholder="Enter any amount"
                             value={amountInput}
                             onChange={(event) => setAmountInput(event.target.value)}
                             aria-describedby={error ? 'withdrawal-error' : 'amount-help'}
@@ -332,7 +329,7 @@ function App() {
                         <button className="primary-button dispense-button" type="submit">
                           Withdraw imaginary cash <span aria-hidden="true">↗</span>
                         </button>
-                        <p className="tiny-note" id="amount-help">A sensible amount is between {formatCurrency(MIN_WITHDRAWAL, currencyInput)} and {formatCurrency(MAX_WITHDRAWAL, currencyInput)}. Sensible is relative.</p>
+                        <p className="tiny-note" id="amount-help">Enter any positive whole number. The ATM has no upper limit; your imaginary wallet has no complaints.</p>
                       </form>
                     </div>
                   )}

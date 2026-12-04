@@ -30,9 +30,6 @@ export const initialAtmState: AtmState = {
   currency: 'EUR',
 };
 
-export const MIN_WITHDRAWAL = 5;
-export const MAX_WITHDRAWAL = 1000;
-
 export function normalizeName(value: string): string {
   return value.trim().replace(/\s+/g, ' ');
 }
@@ -43,20 +40,15 @@ export function isValidName(value: string): boolean {
 }
 
 export function isValidWithdrawal(value: number): boolean {
-  return (
-    Number.isFinite(value) &&
-    value >= MIN_WITHDRAWAL &&
-    value <= MAX_WITHDRAWAL &&
-    Number(value.toFixed(2)) === value
-  );
+  return Number.isFinite(value) && value > 0 && Number.isInteger(value);
 }
 
 export function formatCurrency(amount: number, currency: Currency): string {
   return new Intl.NumberFormat('en-US', {
     style: 'currency',
     currency,
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 0,
   }).format(amount);
 }
 

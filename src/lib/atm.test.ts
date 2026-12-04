@@ -21,33 +21,31 @@ describe('name validation', () => {
 });
 
 describe('withdrawal validation', () => {
-  it('accepts valid amounts from 5 to 1000 with at most two decimals', () => {
-    expect(isValidWithdrawal(5)).toBe(true);
-    expect(isValidWithdrawal(5.01)).toBe(true);
-    expect(isValidWithdrawal(27.5)).toBe(true);
-    expect(isValidWithdrawal(10.29)).toBe(true);
-    expect(isValidWithdrawal(1000)).toBe(true);
+  it('accepts any positive whole amount without an upper limit', () => {
+    expect(isValidWithdrawal(1)).toBe(true);
+    expect(isValidWithdrawal(27)).toBe(true);
+    expect(isValidWithdrawal(2500)).toBe(true);
   });
 
-  it('rejects out-of-range, non-finite, and fractional-cent amounts', () => {
-    expect(isValidWithdrawal(4.99)).toBe(false);
-    expect(isValidWithdrawal(1000.01)).toBe(false);
+  it('rejects non-positive, non-finite, and fractional amounts', () => {
+    expect(isValidWithdrawal(0)).toBe(false);
+    expect(isValidWithdrawal(-1)).toBe(false);
     expect(isValidWithdrawal(Number.NaN)).toBe(false);
-    expect(isValidWithdrawal(10.001)).toBe(false);
+    expect(isValidWithdrawal(10.5)).toBe(false);
   });
 });
 
 describe('currency formatting and spending messages', () => {
   it('formats both supported currencies consistently', () => {
-    expect(formatCurrency(24.5, 'EUR')).toBe('€24.50');
-    expect(formatCurrency(24.5, 'USD')).toBe('$24.50');
+    expect(formatCurrency(24, 'EUR')).toBe('€24');
+    expect(formatCurrency(24, 'USD')).toBe('$24');
   });
 
   it('includes the withdrawal context and avoids an immediate repeat', () => {
     const first = generateSpendingMessage('Sam', 40, 'USD', undefined, () => 0);
     const next = generateSpendingMessage('Sam', 40, 'USD', first, () => 0);
 
-    expect(first).toContain('$40.00');
+    expect(first).toContain('$40');
     expect(first).toContain('Sam');
     expect(next).not.toBe(first);
   });
