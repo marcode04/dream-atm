@@ -1,5 +1,4 @@
 import {
-  useCallback,
   useEffect,
   useReducer,
   useRef,
@@ -91,45 +90,7 @@ function App() {
   const [processingIndex, setProcessingIndex] = useState(0);
   const [suggestion, setSuggestion] = useState("");
   const [adviceSource, setAdviceSource] = useState<"ai" | "local">("local");
-  const [soundEnabled, setSoundEnabled] = useState(false);
-  const audioContext = useRef<AudioContext | null>(null);
-  const soundEnabledRef = useRef(soundEnabled);
   const recentMessageIds = useRef<string[]>([]);
-
-  const playChime = useCallback(() => {
-    if (!soundEnabledRef.current || !audioContext.current) return;
-    const oscillator = audioContext.current.createOscillator();
-    const gain = audioContext.current.createGain();
-    oscillator.type = "sine";
-    oscillator.frequency.setValueAtTime(660, audioContext.current.currentTime);
-    oscillator.frequency.exponentialRampToValueAtTime(
-      990,
-      audioContext.current.currentTime + 0.13,
-    );
-    gain.gain.setValueAtTime(0.0001, audioContext.current.currentTime);
-    gain.gain.exponentialRampToValueAtTime(
-      0.12,
-      audioContext.current.currentTime + 0.02,
-    );
-    gain.gain.exponentialRampToValueAtTime(
-      0.0001,
-      audioContext.current.currentTime + 0.3,
-    );
-    oscillator.connect(gain);
-    gain.connect(audioContext.current.destination);
-    oscillator.start();
-    oscillator.stop(audioContext.current.currentTime + 0.31);
-  }, []);
-
-  useEffect(() => {
-    soundEnabledRef.current = soundEnabled;
-  }, [soundEnabled]);
-
-  useEffect(() => {
-    return () => {
-      void audioContext.current?.close();
-    };
-  }, []);
 
   useEffect(() => {
     if (state.stage !== "processing") return;
@@ -138,13 +99,12 @@ function App() {
     }, 650);
     const dispenseTimer = window.setTimeout(() => {
       dispatch({ type: "CASH_DISPENSED" });
-      playChime();
     }, 2800);
     return () => {
       window.clearInterval(messageTimer);
       window.clearTimeout(dispenseTimer);
     };
-  }, [playChime, state.stage]);
+  }, [state.stage]);
 
   useEffect(() => {
     if (state.stage !== "cash") return;
@@ -206,16 +166,6 @@ function App() {
     dispatch({ type: "WITHDRAWAL_REQUESTED", amount, currency: currencyInput });
   };
 
-  const handleSoundToggle = () => {
-    if (!soundEnabled && "AudioContext" in window) {
-      audioContext.current ??= new window.AudioContext();
-      if (audioContext.current.state === "suspended") {
-        void audioContext.current.resume();
-      }
-    }
-    setSoundEnabled((enabled) => !enabled);
-  };
-
   const startOver = () => {
     dispatch({ type: "START_OVER" });
     setFirstName("");
@@ -237,27 +187,9 @@ function App() {
           </span>
           <span>BANKA LOŠIH ODLUKA</span>
         </div>
-        <button
-          className="sound-toggle"
-          type="button"
-          onClick={handleSoundToggle}
-          aria-pressed={soundEnabled}
-          aria-label={
-            soundEnabled
-              ? "Isključi zvučne efekte"
-              : "Uključi zvučne efekte"
-          }
-          title={soundEnabled ? "Zvuk uključen" : "Zvuk isključen"}
-        >
-          <span aria-hidden="true">{soundEnabled ? "♫" : "♪"}</span>
-          <span>{soundEnabled ? "ZVUK UKLJUČEN" : "ZVUK ISKLJUČEN"}</span>
-        </button>
       </header>
 
       <section className="intro" aria-labelledby="page-title">
-        <p className="eyebrow">
-          <span /> ATM ZA TVOJE IMPULSIVNE KUPOVINE
-        </p>
         <h1 id="page-title">
           Tvoj novac.
           <br />

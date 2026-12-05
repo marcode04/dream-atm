@@ -68,31 +68,14 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 .wordmark { display: flex; align-items: center; gap: 12px; color: var(--ink); text-decoration: none; font: 500 10px var(--mono); letter-spacing: .075em; }
 .wordmark-icon, .machine-symbol { font: 700 16px var(--display); letter-spacing: -.12em; }
 .wordmark-icon span, .machine-symbol span { color: #8dbb45; font-size: .75em; vertical-align: 12%; padding: 0 1px; }
-.sound-toggle {
-  border: 1px solid rgba(37,42,36,.19);
-  border-radius: 100px;
-  background: transparent;
-  padding: 9px 13px;
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  font: 10px var(--mono);
-  letter-spacing: .03em;
-  cursor: pointer;
-  transition: background .2s, border-color .2s;
-}
-.sound-toggle:hover { background: rgba(255,255,255,.55); border-color: rgba(37,42,36,.42); }
-.sound-toggle span:first-child { font-size: 15px; line-height: 10px; }
 
 .intro { text-align: center; padding: 49px 0 34px; }
-.eyebrow, .screen-kicker {
+.screen-kicker {
   margin: 0;
   color: #75796f;
   font: 10px var(--mono);
   letter-spacing: .095em;
 }
-.intro .eyebrow { display: inline-flex; gap: 9px; align-items: center; }
-.intro .eyebrow span { width: 6px; height: 6px; border-radius: 100%; background: #89bd3d; box-shadow: 0 0 0 4px rgba(137,189,61,.13); }
 .intro h1 { margin: 17px 0 0; font: 500 clamp(31px, 4vw, 48px)/1.07 var(--display); letter-spacing: -.06em; }
 .intro h1 em { font-style: normal; color: #81847b; }
 
@@ -283,7 +266,6 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   .site-header { height: 68px; }
   .intro { padding: 38px 0 25px; }
   .intro h1 { font-size: clamp(30px, 8vw, 42px); }
-  .intro .eyebrow { font-size: 8px; }
   .machine { border-radius: 14px; }
   .machine-top { height: 58px; padding: 0 17px; }
   .machine-body { display: block; min-height: auto; padding: 13px; }
@@ -299,7 +281,6 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 @media (max-width: 420px) {
   .page-shell { padding: 0 11px; }
   .wordmark { gap: 7px; font-size: 8px; }
-  .sound-toggle { padding: 8px 10px; font-size: 8px; }
   .machine-body { padding: 9px; }
   .screen { min-height: 510px; }
   .screen-content { padding: 23px 17px; }

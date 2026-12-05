@@ -8,7 +8,7 @@ A polished, playful ATM simulation for withdrawing imaginary money and receiving
 - EUR and RSD withdrawal flows, quick amount buttons (100, 1,000, 2,000, and 5,000), and amount validation.
 - 100 personalized Serbian-language local spending suggestions, matched to the withdrawal amount, with recent-template avoidance.
 - Optional live Cloudflare Workers AI suggestions with a four-second timeout and automatic local fallback.
-- Optional sound effects (off by default), keyboard-friendly controls, and reduced-motion support.
+- Keyboard-friendly controls and reduced-motion support.
 - Responsive ATM interface; no backend is required for the local experience and no real financial data is used.
 
 ## Tech stack
@@ -16,7 +16,7 @@ A polished, playful ATM simulation for withdrawing imaginary money and receiving
 - React 19 and TypeScript
 - Vite 6
 - Vitest and ESLint
-- CSS animations and browser-native audio; no UI or runtime service dependencies
+- CSS animations; no UI or runtime service dependencies
 
 ## Local development
 
