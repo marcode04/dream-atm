@@ -1,10 +1,4 @@
-import {
-  useEffect,
-  useReducer,
-  useRef,
-  useState,
-  type FormEvent,
-} from "react";
+import { useEffect, useReducer, useRef, useState, type FormEvent } from "react";
 import {
   atmReducer,
   formatCurrency,
@@ -122,18 +116,20 @@ function App() {
       endpoint: import.meta.env.VITE_AI_ADVICE_URL,
       signal: controller.signal,
     });
-    void Promise.all([advice, minimumCashAnimation]).then(([nextSuggestion]) => {
-      if (!active) return;
-      if (nextSuggestion.templateId) {
-        recentMessageIds.current = [
-          ...recentMessageIds.current,
-          nextSuggestion.templateId,
-        ].slice(-10);
-      }
-      setSuggestion(nextSuggestion.text);
-      setAdviceSource(nextSuggestion.source);
-      dispatch({ type: "ADVICE_SHOWN" });
-    });
+    void Promise.all([advice, minimumCashAnimation]).then(
+      ([nextSuggestion]) => {
+        if (!active) return;
+        if (nextSuggestion.templateId) {
+          recentMessageIds.current = [
+            ...recentMessageIds.current,
+            nextSuggestion.templateId,
+          ].slice(-10);
+        }
+        setSuggestion(nextSuggestion.text);
+        setAdviceSource(nextSuggestion.source);
+        dispatch({ type: "ADVICE_SHOWN" });
+      },
+    );
     return () => {
       active = false;
       controller.abort();
@@ -145,9 +141,7 @@ function App() {
     event.preventDefault();
     const name = normalizeName(`${firstName} ${lastName}`);
     if (!firstName.trim() || !lastName.trim() || !isValidName(name)) {
-      setError(
-        "Unesi ime i prezime da bismo personalizovali tvoju karticu.",
-      );
+      setError("Unesi ime i prezime da bismo personalizovali tvoju karticu.");
       return;
     }
     setError("");
@@ -266,7 +260,7 @@ function App() {
                             onChange={(event) =>
                               setLastName(event.target.value)
                             }
-                            placeholder="npr. Petrović"
+                            placeholder="npr. Tarot"
                             maxLength={50}
                           />
                         </label>
@@ -300,15 +294,16 @@ function App() {
                         <Card name={state.name} inserted />
                       </div>
                       <p className="screen-copy">
-                        Tvoja ekskluzivna, potpuno izmišljena debitna kartica
-                        je spremna.
+                        Tvoja ekskluzivna, potpuno izmišljena debitna kartica je
+                        spremna.
                       </p>
                       <button
                         className="primary-button"
                         type="button"
                         onClick={() => dispatch({ type: "CARD_INSERTED" })}
                       >
-                        Ubaci karticu i nastavi <span aria-hidden="true">→</span>
+                        Ubaci karticu i nastavi{" "}
+                        <span aria-hidden="true">→</span>
                       </button>
                     </div>
                   )}
@@ -470,9 +465,7 @@ function App() {
                         <br />
                         OTPRILIKE
                       </div>
-                      <p className="screen-kicker">
-                        PORUKA OD TVOG BUDUĆEG JA
-                      </p>
+                      <p className="screen-kicker">PORUKA OD TVOG BUDUĆEG JA</p>
                       <h2>
                         Lep potez,
                         <br />
