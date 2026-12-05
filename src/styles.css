@@ -236,10 +236,10 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 .bill span, .bill b { font: 700 12px var(--display); }
 .bill b { position: absolute; right: 7px; bottom: 5px; }
 .bill i { align-self: center; font: normal 5px/1.25 var(--mono); letter-spacing: .03em; text-align: center; }
-.cash-fan--usd .bill { color: #31596a; border-color: rgba(49,89,106,.35); }
-.cash-fan--usd .bill--1 { background: linear-gradient(135deg,#d5e5d7,#b2d0bd); }
-.cash-fan--usd .bill--2 { background: linear-gradient(135deg,#c2dfca,#9bc7a8); }
-.cash-fan--usd .bill--3 { background: linear-gradient(135deg,#d5e5d7,#b2d0bd); }
+.cash-fan--rsd .bill { color: #31596a; border-color: rgba(49,89,106,.35); }
+.cash-fan--rsd .bill--1 { background: linear-gradient(135deg,#d5e5d7,#b2d0bd); }
+.cash-fan--rsd .bill--2 { background: linear-gradient(135deg,#c2dfca,#9bc7a8); }
+.cash-fan--rsd .bill--3 { background: linear-gradient(135deg,#d5e5d7,#b2d0bd); }
 .dispensed-amount { margin: 3px 0 4px; font: 600 32px var(--display); letter-spacing: -.055em; }
 .cash-caption { color: #92958a; font: 8px var(--mono); letter-spacing: .07em; }
 

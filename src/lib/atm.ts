@@ -1,4 +1,4 @@
-export type Currency = 'EUR' | 'USD';
+export type Currency = 'EUR' | 'RSD';
 export type Stage =
   | 'welcome'
   | 'card'
@@ -44,12 +44,10 @@ export function isValidWithdrawal(value: number): boolean {
 }
 
 export function formatCurrency(amount: number, currency: Currency): string {
-  return new Intl.NumberFormat('en-US', {
-    style: 'currency',
-    currency,
-    minimumFractionDigits: 0,
+  const formattedAmount = new Intl.NumberFormat('sr-RS', {
     maximumFractionDigits: 0,
   }).format(amount);
+  return `${formattedAmount} ${currency === 'EUR' ? '€' : 'дин.'}`;
 }
 
 export function atmReducer(state: AtmState, action: AtmAction): AtmState {
@@ -63,7 +61,7 @@ export function atmReducer(state: AtmState, action: AtmAction): AtmState {
     case 'WITHDRAWAL_REQUESTED':
       return state.stage === 'withdrawal' &&
         isValidWithdrawal(action.amount) &&
-        (action.currency === 'EUR' || action.currency === 'USD')
+        (action.currency === 'EUR' || action.currency === 'RSD')
         ? {
             ...state,
             stage: 'processing',

@@ -18,11 +18,11 @@ afterEach(() => {
 
 describe('live spending advice', () => {
   it('uses the AI response, personalizes locally, and never sends the name', async () => {
-    const fetch = vi.fn().mockResolvedValue(Response.json({ message: 'Buy pizza. Your imaginary accountant approves.' }));
+    const fetch = vi.fn().mockResolvedValue(Response.json({ message: 'Kupi picu. Tvoj izmišljeni računovođa odobrava ovaj trošak.' }));
     vi.stubGlobal('fetch', fetch);
     const result = await getSpendingAdvice(request());
     expect(result).toEqual({
-      text: 'Sam Tester, Buy pizza. Your imaginary accountant approves.',
+      text: 'Sam Tester, Kupi picu. Tvoj izmišljeni računovođa odobrava ovaj trošak.',
       source: 'ai',
     });
     expect(JSON.parse(fetch.mock.calls[0][1].body)).toEqual({ amount: 40, currency: 'EUR' });
@@ -35,7 +35,7 @@ describe('live spending advice', () => {
     const result = await getSpendingAdvice({ ...request(), endpoint: undefined });
     expect(result.source).toBe('local');
     expect(result.templateId).toBeDefined();
-    expect(result.text).toContain('€40');
+    expect(result.text).toContain('40 €');
     expect(fetch).not.toHaveBeenCalled();
   });
 

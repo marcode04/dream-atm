@@ -18,10 +18,10 @@ import {
 import { getSpendingAdvice } from "./lib/advice";
 
 const processingMessages = [
-  "Consulting your financial irresponsibility…",
-  "Checking whether this is a good idea…",
-  "Making your wallet nervous…",
-  "Negotiating with your future self…",
+  "Razmatramo tvoju finansijsku neodgovornost…",
+  "Proveravamo da li je ovo dobra ideja…",
+  "Tvoj novčanik je počeo da brine…",
+  "Pregovaramo s tvojim budućim ja…",
 ];
 
 function Card({
@@ -34,7 +34,7 @@ function Card({
   return (
     <div
       className={`bank-card${inserted ? " bank-card--inserted" : ""}`}
-      aria-label={`Virtual Bank of Bad Decisions card for ${name}`}
+      aria-label={`Virtuelna kartica Banke loših odluka za ${name}`}
     >
       <div className="card-topline">
         <span className="card-chip" aria-hidden="true">
@@ -47,10 +47,10 @@ function Card({
       <div className="card-mark">
         B<span>✳</span>D
       </div>
-      <div className="card-brand">BANK OF BAD DECISIONS</div>
+      <div className="card-brand">BANKA LOŠIH ODLUKA</div>
       <div className="card-name">{name}</div>
       <div className="card-foot">
-        <span>QUESTIONABLE DEBIT</span>
+        <span>SUMNJIVA KARTICA</span>
         <span>∞ / ∞</span>
       </div>
     </div>
@@ -58,7 +58,7 @@ function Card({
 }
 
 function Bills({ currency }: { currency: Currency }) {
-  const symbol = currency === "EUR" ? "€" : "$";
+  const symbol = currency === "EUR" ? "€" : "дин.";
   return (
     <div
       className={`cash-fan cash-fan--${currency.toLowerCase()}`}
@@ -68,11 +68,11 @@ function Bills({ currency }: { currency: Currency }) {
         <div className={`bill bill--${bill + 1}`} key={bill}>
           <span>{symbol}</span>
           <i>
-            GOOD
+            DOBRE
             <br />
-            DECISIONS
+            ODLUKE
             <br />
-            NOT INCLUDED
+            NISU UKLJUČENE
           </i>
           <b>{symbol}</b>
         </div>
@@ -85,7 +85,7 @@ function App() {
   const [state, dispatch] = useReducer(atmReducer, initialAtmState);
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
-  const [amountInput, setAmountInput] = useState("40");
+  const [amountInput, setAmountInput] = useState("100");
   const [currencyInput, setCurrencyInput] = useState<Currency>("EUR");
   const [error, setError] = useState("");
   const [processingIndex, setProcessingIndex] = useState(0);
@@ -186,7 +186,7 @@ function App() {
     const name = normalizeName(`${firstName} ${lastName}`);
     if (!firstName.trim() || !lastName.trim() || !isValidName(name)) {
       setError(
-        "Please enter your first and last name to personalize your card.",
+        "Unesi ime i prezime da bismo personalizovali tvoju karticu.",
       );
       return;
     }
@@ -198,7 +198,7 @@ function App() {
     event.preventDefault();
     const amount = Number(amountInput);
     if (!isValidWithdrawal(amount)) {
-      setError("Enter a positive whole number.");
+      setError("Unesi pozitivan ceo broj.");
       return;
     }
     setError("");
@@ -220,7 +220,7 @@ function App() {
     dispatch({ type: "START_OVER" });
     setFirstName("");
     setLastName("");
-    setAmountInput("40");
+    setAmountInput("100");
     setCurrencyInput("EUR");
     setError("");
     setSuggestion("");
@@ -235,7 +235,7 @@ function App() {
           <span className="wordmark-icon" aria-hidden="true">
             B<span>✳</span>D
           </span>
-          <span>BANK OF BAD DECISIONS</span>
+          <span>BANKA LOŠIH ODLUKA</span>
         </div>
         <button
           className="sound-toggle"
@@ -244,28 +244,28 @@ function App() {
           aria-pressed={soundEnabled}
           aria-label={
             soundEnabled
-              ? "Mute optional sound effects"
-              : "Enable optional sound effects"
+              ? "Isključi zvučne efekte"
+              : "Uključi zvučne efekte"
           }
-          title={soundEnabled ? "Sound on" : "Sound off"}
+          title={soundEnabled ? "Zvuk uključen" : "Zvuk isključen"}
         >
           <span aria-hidden="true">{soundEnabled ? "♫" : "♪"}</span>
-          <span>{soundEnabled ? "SOUND ON" : "SOUND OFF"}</span>
+          <span>{soundEnabled ? "ZVUK UKLJUČEN" : "ZVUK ISKLJUČEN"}</span>
         </button>
       </header>
 
       <section className="intro" aria-labelledby="page-title">
         <p className="eyebrow">
-          <span /> THE ATM FOR YOUR INNER IMPULSE BUYER
+          <span /> ATM ZA TVOJE IMPULSIVNE KUPOVINE
         </p>
         <h1 id="page-title">
-          Your money.
+          Tvoj novac.
           <br />
-          <em>Your questionable decisions.</em>
+          <em>Tvoje sumnjive odluke.</em>
         </h1>
       </section>
 
-      <section className="atm-wrap" aria-label="Bank of Bad Decisions ATM">
+      <section className="atm-wrap" aria-label="Bankomat Banke loših odluka">
         <div className="machine">
           <div className="machine-top">
             <div className="machine-brand">
@@ -273,13 +273,13 @@ function App() {
                 B<span>✳</span>D
               </span>
               <span>
-                BANK OF
+                BANKA
                 <br />
-                BAD DECISIONS
+                LOŠIH ODLUKA
               </span>
             </div>
             <div className="machine-status">
-              <span /> READY-ish
+              <span /> SKORO SPREMAN
             </div>
           </div>
           <div className="machine-body">
@@ -287,9 +287,9 @@ function App() {
               <div className="screen">
                 <div className="screen-meta">
                   <span>
-                    <i /> SECURELY UNSECURE
+                    <i /> SIGURNO NESIGURAN
                   </span>
-                  <span>NO. 00{state.stage === "welcome" ? "1" : "2"}</span>
+                  <span>BR. 00{state.stage === "welcome" ? "1" : "2"}</span>
                 </div>
                 <div
                   className="screen-content"
@@ -299,15 +299,15 @@ function App() {
                   {state.stage === "welcome" && (
                     <div className="welcome-panel screen-enter">
                       <p className="screen-kicker">
-                        A LITTLE FINANCIAL FANTASY
+                        MALO FINANSIJSKE FANTAZIJE
                       </p>
                       <h2>
-                        Let's make it
+                        Hajde da bude
                         <br />
-                        personal.
+                        lično.
                       </h2>
                       <p className="screen-copy">
-                        First, tell us who we're enabling today.
+                        Prvo nam reci koga danas navodimo na ovo.
                       </p>
                       <form
                         className="name-form"
@@ -315,26 +315,26 @@ function App() {
                         noValidate
                       >
                         <label>
-                          <span>FIRST NAME</span>
+                          <span>IME</span>
                           <input
                             autoComplete="given-name"
                             value={firstName}
                             onChange={(event) =>
                               setFirstName(event.target.value)
                             }
-                            placeholder="e.g. Milan"
+                            placeholder="npr. Milan"
                             maxLength={50}
                           />
                         </label>
                         <label>
-                          <span>LAST NAME</span>
+                          <span>PREZIME</span>
                           <input
                             autoComplete="family-name"
                             value={lastName}
                             onChange={(event) =>
                               setLastName(event.target.value)
                             }
-                            placeholder="e.g. Tarot"
+                            placeholder="npr. Petrović"
                             maxLength={50}
                           />
                         </label>
@@ -344,12 +344,12 @@ function App() {
                           </p>
                         )}
                         <button className="primary-button" type="submit">
-                          Create my imaginary card{" "}
+                          Napravi moju izmišljenu karticu{" "}
                           <span aria-hidden="true">↗</span>
                         </button>
                       </form>
                       <p className="tiny-note">
-                        No real money. No real card. No real regrets (yet).
+                        Nema pravog novca ni kartice. Zasad ni pravih kajanja.
                       </p>
                     </div>
                   )}
@@ -357,10 +357,10 @@ function App() {
                   {state.stage === "card" && (
                     <div className="card-panel screen-enter">
                       <p className="screen-kicker">
-                        YOUR NEW FAVORITE BAD IDEA
+                        TVOJA NOVA OMILJENA LOŠA IDEJA
                       </p>
                       <h2>
-                        Looking good,
+                        Izgledaš sjajno,
                         <br />
                         {state.name.split(" ")[0]}.
                       </h2>
@@ -368,15 +368,15 @@ function App() {
                         <Card name={state.name} inserted />
                       </div>
                       <p className="screen-copy">
-                        Your exclusive, completely imaginary debit card is
-                        ready.
+                        Tvoja ekskluzivna, potpuno izmišljena debitna kartica
+                        je spremna.
                       </p>
                       <button
                         className="primary-button"
                         type="button"
                         onClick={() => dispatch({ type: "CARD_INSERTED" })}
                       >
-                        Insert card & continue <span aria-hidden="true">→</span>
+                        Ubaci karticu i nastavi <span aria-hidden="true">→</span>
                       </button>
                     </div>
                   )}
@@ -385,29 +385,29 @@ function App() {
                     <div className="withdraw-panel screen-enter">
                       <div className="welcome-back">
                         <p className="screen-kicker">
-                          WELCOME BACK, {state.name.split(" ")[0].toUpperCase()}
+                          OPET SI TU, {state.name.split(" ")[0].toUpperCase()}
                         </p>
                         <h2>
-                          How much trouble
+                          U koliku nevolju
                           <br />
-                          can we get into?
+                          možemo da upadnemo?
                         </h2>
                       </div>
                       <form onSubmit={handleWithdrawal} noValidate>
                         <div className="amount-label">
                           <label htmlFor="withdrawal-amount">
-                            CUSTOM WITHDRAWAL AMOUNT
+                            IZNOS ZA PODIZANJE
                           </label>
-                          <span>NO UPPER LIMIT</span>
+                          <span>BEZ GORNJE GRANICE</span>
                         </div>
                         <div className="amount-input-wrap">
-                          <span>{currencyInput === "EUR" ? "€" : "$"}</span>
+                          <span>{currencyInput === "EUR" ? "€" : "дин."}</span>
                           <input
                             id="withdrawal-amount"
                             type="number"
                             inputMode="numeric"
                             step="1"
-                            placeholder="Enter any amount"
+                            placeholder="Unesi bilo koji iznos"
                             value={amountInput}
                             onChange={(event) =>
                               setAmountInput(event.target.value)
@@ -420,9 +420,9 @@ function App() {
                         </div>
                         <div
                           className="currency-select"
-                          aria-label="Select currency"
+                          aria-label="Izaberi valutu"
                         >
-                          {(["EUR", "USD"] as const).map((currency) => (
+                          {(["EUR", "RSD"] as const).map((currency) => (
                             <button
                               className={
                                 currencyInput === currency
@@ -434,15 +434,15 @@ function App() {
                               aria-pressed={currencyInput === currency}
                               onClick={() => setCurrencyInput(currency)}
                             >
-                              {currency === "EUR" ? "€ EUR" : "$ USD"}
+                              {currency === "EUR" ? "€ EUR" : "дин. RSD"}
                             </button>
                           ))}
                         </div>
                         <div
                           className="quick-amounts"
-                          aria-label="Quick amount"
+                          aria-label="Brzi izbor iznosa"
                         >
-                          {[20, 40, 80, 120].map((amount) => (
+                          {[100, 1000, 2000, 5000].map((amount) => (
                             <button
                               type="button"
                               className={
@@ -457,8 +457,8 @@ function App() {
                                 setError("");
                               }}
                             >
-                              {currencyInput === "EUR" ? "€" : "$"}
-                              {amount}
+                              {currencyInput === "EUR" ? "€" : "дин."}
+                              {amount.toLocaleString("sr-RS")}
                             </button>
                           ))}
                         </div>
@@ -475,14 +475,14 @@ function App() {
                           className="primary-button dispense-button"
                           type="submit"
                         >
-                          Withdraw imaginary cash{" "}
+                          Podigni izmišljeni novac{" "}
                           <span aria-hidden="true">↗</span>
                         </button>
                         <p className="tiny-note" id="amount-help">
-                          Enter any positive whole number. The ATM has no upper
-                          limit; your imaginary wallet has no complaints.
+                          Unesi bilo koji pozitivan ceo broj. Bankomat nema
+                          gornju granicu, a tvoj izmišljeni novčanik se ne žali.
                           {import.meta.env.VITE_AI_ADVICE_URL &&
-                            " Amount and currency are sent to Cloudflare AI for a suggestion. Your name stays in this browser."}
+                            " Iznos i valuta šalju se Cloudflare AI-ju radi predloga. Tvoje ime ostaje u ovom pregledaču."}
                         </p>
                       </form>
                     </div>
@@ -493,11 +493,11 @@ function App() {
                       <div className="spinner" aria-hidden="true">
                         <span />
                       </div>
-                      <p className="screen-kicker">PLEASE HOLD YOUR HORSES</p>
+                      <p className="screen-kicker">SAMO TRENUTAK</p>
                       <h2>
-                        Processing
+                        Obrađujemo
                         <br />
-                        your decision.
+                        tvoju odluku.
                       </h2>
                       <p className="processing-message" key={processingIndex}>
                         {processingMessages[processingIndex]}
@@ -506,7 +506,7 @@ function App() {
                         <span />
                       </div>
                       <p className="tiny-note">
-                        Our tiny accountants are on it.
+                        Naši mali računovođe rade na tome.
                       </p>
                     </div>
                   )}
@@ -514,19 +514,19 @@ function App() {
                   {state.stage === "cash" && (
                     <div className="cash-panel screen-enter">
                       <p className="screen-kicker">
-                        A MOMENT OF QUESTIONABLE TRIUMPH
+                        TRENUTAK SUMNJIVOG TRIJUMFA
                       </p>
                       <h2>
-                        Cash-ish
+                        Keš, otprilike
                         <br />
-                        is on its way.
+                        stiže.
                       </h2>
                       <Bills currency={state.currency} />
                       <p className="dispensed-amount">
                         {formatCurrency(state.amount, state.currency)}
                       </p>
                       <p className="cash-caption">
-                        FOR {state.name.toUpperCase()} · IMAGINARY TENDER
+                        ZA {state.name.toUpperCase()} · IZMIŠLJENI NOVAC
                       </p>
                     </div>
                   )}
@@ -534,22 +534,22 @@ function App() {
                   {state.stage === "advice" && (
                     <div className="advice-panel screen-enter">
                       <div className="advice-stamp" aria-hidden="true">
-                        ADVICE
+                        SAVET
                         <br />
-                        ISH
+                        OTPRILIKE
                       </div>
                       <p className="screen-kicker">
-                        A NOTE FROM YOUR FUTURE SELF
+                        PORUKA OD TVOG BUDUĆEG JA
                       </p>
                       <h2>
-                        Well played,
+                        Lep potez,
                         <br />
                         {state.name.split(" ")[0]}.
                       </h2>
                       <div className="receipt">
                         <div className="receipt-edge" aria-hidden="true" />
                         <div className="receipt-heading">
-                          <span>THE DAMAGE</span>
+                          <span>ŠTETA</span>
                           <strong>
                             {formatCurrency(state.amount, state.currency)}
                           </strong>
@@ -557,10 +557,10 @@ function App() {
                         <p>{suggestion}</p>
                         <div className="receipt-foot">
                           {adviceSource === "ai"
-                            ? "LIVE AI SUGGESTION · JUST FOR FUN"
+                            ? "AI PREDLOG UŽIVO · SAMO ZABAVA"
                             : import.meta.env.VITE_AI_ADVICE_URL
-                              ? "AI UNAVAILABLE · LOCAL CATALOG TO THE RESCUE"
-                              : "LOCAL CATALOG · JUST FOR FUN"}
+                              ? "AI NIJE DOSTUPAN · LOKALNI PREDLOZI USKAČU"
+                              : "LOKALNI PREDLOG · SAMO ZABAVA"}
                         </div>
                       </div>
                       <div className="advice-actions">
@@ -568,13 +568,13 @@ function App() {
                           className="primary-button"
                           type="button"
                           onClick={() => {
-                            setAmountInput("40");
+                            setAmountInput("100");
                             setCurrencyInput(state.currency);
                             setError("");
                             dispatch({ type: "WITHDRAW_AGAIN" });
                           }}
                         >
-                          Make another bad decision{" "}
+                          Napravi još jednu lošu odluku{" "}
                           <span aria-hidden="true">↗</span>
                         </button>
                         <button
@@ -582,23 +582,23 @@ function App() {
                           type="button"
                           onClick={startOver}
                         >
-                          Start over
+                          Počni ispočetka
                         </button>
                       </div>
                     </div>
                   )}
                 </div>
                 <div className="screen-footer">
-                  <span>YOUR MONEY, YOUR BUSINESS (ALLEGEDLY)</span>
+                  <span>TVOJ NOVAC, TVOJA STVAR (NAVODNO)</span>
                   <span aria-hidden="true">✳</span>
                 </div>
               </div>
             </div>
-            <aside className="machine-controls" aria-label="ATM controls">
+            <aside className="machine-controls" aria-label="Kontrole bankomata">
               <div className="control-label">
-                PUSH BUTTON
+                PRITISNI DUGME
                 <br />
-                FOR GOOD LUCK
+                ZA SREĆU
               </div>
               <div className="button-grid" aria-hidden="true">
                 {Array.from({ length: 9 }, (_, index) => (
@@ -614,22 +614,22 @@ function App() {
                   }
                 />
                 <i />
-                <span>CARD SLOT</span>
+                <span>ULAZ ZA KARTICU</span>
               </div>
             </aside>
           </div>
           <div className="machine-bottom">
             <span className="bottom-led" />
-            <span>DO NOT INSERT YOUR ACTUAL CARD</span>
-            <span>EST. NEVER</span>
+            <span>NE UBACUJ PRAVU KARTICU</span>
+            <span>OSN. NIKAD</span>
           </div>
         </div>
       </section>
 
       <footer className="page-footer">
-        <span>NOT A BANK. DEFINITELY NOT FINANCIAL ADVICE.</span>
+        <span>NIJE BANKA. SIGURNO NIJE FINANSIJSKI SAVET.</span>
         <span>
-          MADE FOR IMAGINARY SPENDING ONLY <b>✳</b>
+          SAMO ZA IZMIŠLJENU POTROŠNJU <b>✳</b>
         </span>
       </footer>
     </main>

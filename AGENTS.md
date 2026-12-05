@@ -12,7 +12,7 @@
 ## Conventions
 
 - Use strict TypeScript and small, focused components and functions.
-- Keep the experience in English and preserve the playful, accessible ATM flow.
+- Keep the experience in Serbian Latin script and preserve the playful, accessible ATM flow.
 - Use semantic HTML, labels, keyboard-operable controls, and visible focus styles.
 - Respect `prefers-reduced-motion` and keep audio opt-in.
 - Never add real card data, payment processing, API secrets, or credentials to frontend code.

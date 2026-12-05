@@ -37,16 +37,17 @@ describe('withdrawal validation', () => {
 
 describe('currency formatting and spending messages', () => {
   it('formats both supported currencies consistently', () => {
-    expect(formatCurrency(24, 'EUR')).toBe('€24');
-    expect(formatCurrency(24, 'USD')).toBe('$24');
+    expect(formatCurrency(24, 'EUR')).toBe('24 €');
+    expect(formatCurrency(24, 'RSD')).toBe('24 дин.');
+    expect(formatCurrency(1000, 'RSD')).toBe('1.000 дин.');
   });
 
   it('avoids recently used templates even when the name, amount, or currency changes', () => {
-    const first = generateSpendingMessage('Sam', 40, 'USD', [], () => 0);
+    const first = generateSpendingMessage('Sam', 40, 'RSD', [], () => 0);
     const second = generateSpendingMessage('Sam', 50, 'EUR', [first.id], () => 0);
-    const next = generateSpendingMessage('Zoë', 60, 'USD', [first.id, second.id], () => 0);
+    const next = generateSpendingMessage('Zoë', 60, 'RSD', [first.id, second.id], () => 0);
 
-    expect(next.text).toContain('$60');
+    expect(next.text).toContain('60 дин.');
     expect(next.text).toContain('Zoë');
     expect([first.id, second.id]).not.toContain(next.id);
   });
@@ -90,7 +91,7 @@ describe('currency formatting and spending messages', () => {
   it('recycles the least recently shown template if the whole category has been seen', () => {
     const ids = spendingMessageTiers[0].templates.map((_, index) => `small-treats:${index}`);
     const history = [...ids.slice(4), ...ids.slice(0, 4)];
-    expect(generateSpendingMessage('Sam', 5, 'USD', history).id).toBe(history[0]);
+    expect(generateSpendingMessage('Sam', 5, 'RSD', history).id).toBe(history[0]);
   });
 
   it.each([0, -1, 1.5, Infinity, NaN])('rejects invalid advice amounts (%s)', (amount) => {
@@ -108,7 +109,7 @@ describe('ATM transaction state', () => {
     const processing = atmReducer(withdrawal, {
       type: 'WITHDRAWAL_REQUESTED',
       amount: 75,
-      currency: 'USD',
+      currency: 'RSD',
     });
     const cash = atmReducer(processing, { type: 'CASH_DISPENSED' });
     const advice = atmReducer(cash, { type: 'ADVICE_SHOWN' });
@@ -121,7 +122,7 @@ describe('ATM transaction state', () => {
       'cash',
       'advice',
     ]);
-    expect(processing.currency).toBe('USD');
+    expect(processing.currency).toBe('RSD');
     expect(again).toMatchObject({ stage: 'withdrawal', name: 'Jamie Rivera', amount: 0 });
   });
 

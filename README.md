@@ -5,8 +5,8 @@ A polished, playful ATM simulation for withdrawing imaginary money and receiving
 ## Features
 
 - Personalized fictional debit card, animated insertion, withdrawal, and cash-dispensing screens.
-- EUR and USD withdrawal flows, quick amount buttons, and amount validation.
-- 100 personalized local spending suggestions, matched to the withdrawal amount, with recent-template avoidance.
+- EUR and RSD withdrawal flows, quick amount buttons (100, 1,000, 2,000, and 5,000), and amount validation.
+- 100 personalized Serbian-language local spending suggestions, matched to the withdrawal amount, with recent-template avoidance.
 - Optional live Cloudflare Workers AI suggestions with a four-second timeout and automatic local fallback.
 - Optional sound effects (off by default), keyboard-friendly controls, and reduced-motion support.
 - Responsive ATM interface; no backend is required for the local experience and no real financial data is used.
@@ -52,7 +52,7 @@ The workflow runs lint, tests, and a production build, uploads `dist` as a Pages
 
 The fallback uses a prewritten catalog in [src/lib/spendingMessages.ts](src/lib/spendingMessages.ts). There are 20 templates in each category:
 
-| Withdrawal amount (EUR or USD) | Category |
+| Withdrawal amount (EUR or RSD) | Category |
 | --- | --- |
 | 1-10 | Small treats |
 | 11-100 | Dinner plans |
@@ -60,11 +60,11 @@ The fallback uses a prewritten catalog in [src/lib/spendingMessages.ts](src/lib/
 | 1,001-10,000 | Luxury mode |
 | Above 10,000 | Island dreams |
 
-These are playful numeric bands, not exchange-rate conversions. Templates insert the user's name and formatted amount/currency. Selection is random within the band and excludes the last 10 template IDs, even when the user changes their name, amount, or currency.
+These are playful numeric bands, not exchange-rate conversions. Serbian-language templates insert the user's name and formatted amount/currency. Selection is random within the band and excludes the last 10 template IDs, even when the user changes their name, amount, or currency.
 
 Local template history stays in memory across transactions and "Start over"; reloading the page clears it. No names or history are saved to browser storage. With AI disabled, no transaction data leaves the browser.
 
-To expand the catalog, add distinct English templates using `{name}` and `{total}` to the relevant category, then run the checks above. The static build works directly on GitHub Pages, with or without AI.
+To expand the catalog, add distinct Serbian Latin-script templates using `{name}` and `{total}` to the relevant category, then run the checks above. The static build works directly on GitHub Pages, with or without AI.
 
 ## Optional live AI (Cloudflare Workers AI)
 
@@ -98,13 +98,13 @@ Test a deployed Worker with:
 curl https://bad-decisions-advice.YOUR-SUBDOMAIN.workers.dev/advice \
   -H 'Origin: https://marcode04.github.io' \
   -H 'Content-Type: application/json' \
-  --data '{"amount":40,"currency":"EUR"}'
+  --data '{"amount":100,"currency":"RSD"}'
 ```
 
 ### Privacy, safety, and abuse protection
 
 - Only amount and currency are sent to Cloudflare for inference. The name is added to the message locally, never included in the prompt. Cloudflare also receives network metadata such as the caller's IP.
-- The Worker accepts only numeric withdrawal context and EUR/USD, limits request size, uses a fixed model and prompt, caps output tokens/length, and rejects links, markup, and malformed responses. The prompt requires family-friendly, non-financial-advice content. These safeguards cannot guarantee every model response is appropriate.
+- The Worker accepts only numeric withdrawal context and EUR/RSD, limits request size, uses a fixed model and Serbian-language prompt, caps output tokens/length, and rejects links, markup, and malformed responses. The prompt requires family-friendly, non-financial-advice content. These safeguards cannot guarantee every model response is appropriate.
 - Allowed browser origins and a per-IP limit of **5 requests/minute** are configured in [worker/wrangler.jsonc](worker/wrangler.jsonc). Update the origin list for a custom domain and remove localhost origins if unnecessary. Namespace `1001` must be unique to this limiter within your Cloudflare account.
 - CORS is not authentication: non-browser clients can spoof origins. Cloudflare's binding rate limits are approximate per location, not a strict global spending cap. Public traffic can exhaust the free allowance; the catalog keeps the ATM functional. Use the Free plan and consider Turnstile or stronger controls before promoting a high-traffic deployment.
 - AI output is rendered as React text, never HTML. Operational failures are logged without logging request names/bodies. No conversation or browser-stored history is sent to the model.
